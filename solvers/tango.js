@@ -261,7 +261,7 @@ void (async () => {
         }
         
         click(clickTarget);
-        await sleep(30);
+        await sleep(10);
       }
     }
   } catch (err) {

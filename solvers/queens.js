@@ -1,6 +1,6 @@
 void (async () => {
   const scriptStartTime = performance.now();
-  const DELAY = 30;
+  const DELAY = 10;
 
   function sleep(ms) {
     return new Promise(r => setTimeout(r, ms));
@@ -57,13 +57,13 @@ void (async () => {
       return;
     }
 
-    await sleep(300);
+    await sleep(100);
     const dialogs = document.querySelectorAll('[role="dialog"], [role="alertdialog"]');
     for (const d of dialogs) {
       const closeBtn = d.querySelector('button.artdeco-modal__dismiss, button[data-test-modal-close-btn]');
       if (closeBtn) click(closeBtn);
     }
-    await sleep(500);
+    await sleep(150);
 
     const boardSelectors = '[aria-label="Press enter to gameboard"], [aria-label*="Enter"]';
     const section = document.querySelector(boardSelectors) || document;

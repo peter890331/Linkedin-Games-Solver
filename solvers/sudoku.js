@@ -3,7 +3,7 @@ void (async () => {
   const SIZE = 6;
   const BOX_ROWS = 2;
   const BOX_COLS = 3;
-  const DELAY = 30;
+  const DELAY = 10;
 
   function sleep(ms) {
     return new Promise(r => setTimeout(r, ms));
