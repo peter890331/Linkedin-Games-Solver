@@ -1,6 +1,6 @@
 # LinkedIn Games Solver
 
-[![LinkedIn Games](https://img.shields.io/badge/LinkedIn-Games-gray?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0077B5)](https://www.linkedin.com/games/)
+[![LinkedIn Games](https://img.shields.io/badge/LinkedIn-Games-gray?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0077B5)](https://www.linkedin.com/games/) [![Releases](https://img.shields.io/github/v/release/peter890331/Linkedin-Games-Solver?style=for-the-badge&color=blue)](https://github.com/peter890331/Linkedin-Games-Solver/releases)
 
 A Chrome extension that automatically solves LinkedIn's daily games in one click.
 
