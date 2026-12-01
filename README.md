@@ -44,10 +44,6 @@ This project is intended for educational and personal experimentation purposes o
 Automating interactions on LinkedIn may violate their Terms of Service.     
 Use responsibly and at your own discretion.
 
-## 🙏 Credits
-
-Original concept and base extension by [@ronnielgandhe](https://github.com/ronnielgandhe/linkedin-games-solver).
-
 ---
 
 ⭐ If you find this extension helpful, please consider giving this repository a star!
