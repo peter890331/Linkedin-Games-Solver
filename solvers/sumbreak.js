@@ -83,8 +83,16 @@ void (async () => {
         const labelEl = svgCell ? svgCell.querySelector('text[data-numo-label="true"]') : null;
         const text = labelEl ? labelEl.textContent.trim() : (btn.getAttribute('aria-label') || '');
         const match = text.match(/\d+/);
-        const mult = match ? parseInt(match[0]) : 2;
-        grid[i] = -mult;
+        const val = match ? parseInt(match[0]) : 2;
+        if (/[+＋]|加|add|plus/i.test(text)) {
+          grid[i] = -(200000 + val);
+        } else if (/[-−–]|減|减|sub|minus/i.test(text)) {
+          grid[i] = -(300000 + val);
+        } else if (/[÷\/]|除|div/i.test(text)) {
+          grid[i] = -(400000 + val);
+        } else {
+          grid[i] = -(100000 + val);
+        }
         continue;
       }
 
@@ -138,6 +146,17 @@ void (async () => {
       return minCount % 2 !== 0;
     }
 
+    function applyWildcard(num, wild) {
+      const code = -wild;
+      const op = Math.floor(code / 100000);
+      const v = code % 100000;
+      if (op === 1) return num * v;
+      if (op === 2) return num + v;
+      if (op === 3) return num > v ? num - v : 0;
+      if (op === 4) return (v > 0 && num % v === 0) ? num / v : 0;
+      return 0;
+    }
+
     function solve() {
       const deadline = performance.now() + 10000;
       const visited = new Set();
@@ -173,12 +192,11 @@ void (async () => {
             if (val > 0 && target === val) {
               newVal = val * 2;
             } else if (val < 0 && target > 0) {
-              newVal = target * (-val);
+              newVal = applyWildcard(target, val);
             } else if (val > 0 && target < 0) {
-              newVal = val * (-target);
-            } else {
-              continue;
+              newVal = applyWildcard(val, target);
             }
+            if (newVal <= 0) continue;
 
             state[i] = 0;
             state[j] = newVal;
