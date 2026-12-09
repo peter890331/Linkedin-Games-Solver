@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LinkedIn Games Solver",
-  "version": "2.1",
+  "version": "2.2",
   "description": "Instantly solve LinkedIn games — Mini Sudoku, Tango, Queens, Zip, Patches & Sumbreak !",
   "permissions": ["activeTab", "scripting", "debugger"],
   "host_permissions": ["https://www.linkedin.com/*"],

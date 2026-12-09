@@ -56,6 +56,11 @@ void (async () => {
       return;
     }
 
+    if (document.querySelector('a[href*="/results"]')) {
+      window.__linkedinSolverResult = { success: true, message: 'Tango solved!' };
+      return;
+    }
+
     const boardSelectors = '[aria-label="Gameboard"], [aria-label*="Game"], [data-testid="tango-gameboard-wrapper"]';
     const board = document.querySelector(boardSelectors) || document;
     if (!board) {
@@ -237,8 +242,6 @@ void (async () => {
       if (!prefilled[i]) toFill.push(i);
     }
 
-    window.__linkedinSolverResult = { success: true, message: 'Tango solved!' };
-
     for (let fillIdx = 0; fillIdx < toFill.length; fillIdx++) {
       const i = toFill[fillIdx];
       const target = solution[i];
@@ -264,6 +267,8 @@ void (async () => {
         await sleep(10);
       }
     }
+
+    window.__linkedinSolverResult = { success: true, message: 'Tango solved!' };
   } catch (err) {
     window.__linkedinSolverResult = { error: 'Error!' };
   }

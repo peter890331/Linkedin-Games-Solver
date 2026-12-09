@@ -229,7 +229,7 @@ document.getElementById('solve-all-btn').addEventListener('click', async () => {
       disableButtons(false);
       return;
     }
-    await new Promise(r => setTimeout(r, 1000));
+    await new Promise(r => setTimeout(r, 2000));
   }
 
   setStatus('success', 'All games solved!');

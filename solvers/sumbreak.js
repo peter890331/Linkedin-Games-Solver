@@ -60,6 +60,11 @@ void (async () => {
       return;
     }
 
+    if (document.querySelector('a[href*="/results"]')) {
+      window.__linkedinSolverResult = { success: true, message: 'Sumbreak solved!' };
+      return;
+    }
+
     const board = document.querySelector('[data-numo-rows][data-numo-columns]');
     const ROWS = parseInt(board.getAttribute('data-numo-rows'));
     const COLS = parseInt(board.getAttribute('data-numo-columns'));

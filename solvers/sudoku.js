@@ -54,6 +54,11 @@ void (async () => {
       return;
     }
 
+    if (document.querySelector('a[href*="/results"]')) {
+      window.__linkedinSolverResult = { success: true, message: 'Sudoku solved!' };
+      return;
+    }
+
     let cells = document.querySelectorAll('.sudoku-cell[data-cell-idx]');
     if (cells.length === 0) {
       cells = document.querySelectorAll('[data-cell-idx]');

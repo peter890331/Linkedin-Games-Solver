@@ -57,13 +57,17 @@ void (async () => {
       return;
     }
 
-    await sleep(100);
+    if (document.querySelector('a[href*="/results"]')) {
+      window.__linkedinSolverResult = { success: true, message: 'Queens solved!' };
+      return;
+    }
+
     const dialogs = document.querySelectorAll('[role="dialog"], [role="alertdialog"]');
     for (const d of dialogs) {
       const closeBtn = d.querySelector('button.artdeco-modal__dismiss, button[data-test-modal-close-btn]');
       if (closeBtn) click(closeBtn);
     }
-    await sleep(150);
+    await sleep(100);
 
     const boardSelectors = '[aria-label="Press enter to gameboard"], [aria-label*="Enter"]';
     const section = document.querySelector(boardSelectors) || document;
@@ -166,8 +170,6 @@ void (async () => {
       if (!cell.hasQueen) toPlace.push(cell);
     }
 
-    window.__linkedinSolverResult = { success: true, message: 'Queens solved!' };
-
     for (let i = 0; i < toPlace.length; i++) {
       const cell = toPlace[i];
       click(cell.el);
@@ -190,6 +192,8 @@ void (async () => {
       click(cell.el);
       await sleep(DELAY);
     }
+
+    window.__linkedinSolverResult = { success: true, message: 'Queens solved!' };
   } catch (err) {
     window.__linkedinSolverResult = { error: 'Error!' };
   }
